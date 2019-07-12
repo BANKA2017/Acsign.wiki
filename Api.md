@@ -18,14 +18,23 @@
 
 #### Response
 - Body
-```
-{
-  "result" : 0,
-  "img" : "YOUR_AVATAR",
-  "userId" : 1,
-  "username" : "YOUR_USERNAME"
-}
-```
+  - success
+  ```
+  {
+    "result" : 0,
+    "img" : "YOUR_AVATAR",
+    "userId" : 1,
+    "username" : "YOUR_USERNAME"
+  }
+  ```
+
+  - failure
+  ```
+  {
+    "result":100001005,
+    "error_msg":"帐号不存在或密码错误"
+  }
+  ```
 
 注：只有短期内多次登录才需要输入验证码，所以`key`及`captcha`只需留空；`userid`为用户uid，此处`1`只为表明其类型为整型
 ### 客户端登录
@@ -44,39 +53,52 @@
 
 #### Response
 - Body
-```
-{
-  "name":"VDATA",
-  "url":"",
-  "errorid":0,
-  "errordesc":"",
-  "vdata":
+  - success
+  ```
     {
-      "token":"[ACCESS_TOKEN]",
-      "expiration":1556779288,
-      "check_password":0,
-      "check_real":0,
-      "oauth":0,
-      "acPasstoken":"[ACPASSTOKEN]",
-      "acSecurity":"[ACSECURITY]",
-      "acPostHint":"[ACPOSTHINT]",
-      "passCheck":true,
-      "s2s-code":"[S2S-CODE]",
-      "info":
+      "name":"VDATA",
+      "url":"",
+      "errorid":0,
+     "errordesc":"",
+      "vdata":
         {
-          "avatar":"http:\/\/cdn.aixifan.com\/dotnet\/artemis\/u\/cms\/www\/201806\/XXXX.jpg",
-          "username":"[YOUR_USERNAME]",
-          "userid":1,
-          "mobile":"",
-          "group-level":1,
-          "mobile-check":0
-        }
-    },
-  "version":"1.0"
-}
-```
+          "token":"[ACCESS_TOKEN]",
+          "expiration":1556779288,
+          "check_password":0,
+          "check_real":0,
+          "oauth":0,
+          "acPasstoken":"[ACPASSTOKEN]",
+          "acSecurity":"[ACSECURITY]",
+          "acPostHint":"[ACPOSTHINT]",
+          "passCheck":true,
+          "s2s-code":"[S2S-CODE]",
+          "info":
+          {
+             "avatar":"http:\/\/cdn.aixifan.com\/dotnet\/artemis\/u\/cms\/www\/201806\/XXXX.jpg",
+             "username":"[YOUR_USERNAME]",
+             "userid":1,
+             "mobile":"",
+             "group-level":1,
+             "mobile-check":0
+          }
+        },
+      "version":"1.0"
+    }
+  ```
 
-注：`cid`的值固定不变，`userid`处`1`只为表明其类型为整型
+  - failure
+  ```
+  {
+    "name":"VDATA",
+    "url":"",
+    "errorid":18165,
+    "errordesc":"帐号不存在或密码错误",
+     "vdata":[],
+     "version":"1.0"
+  }
+  ```
+
+注：`cid`的值固定不变，`userid`处`1`只为表明其类型为整型，`expiration`是token失效时刻
 ## 检查签到
 ### 网页端检查签到
 #### Reuqest
@@ -104,7 +126,6 @@
 - Headers： 
   - Content-Type:application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
-  - Cookie: acPasstoken=[YOUR_ACPASSTOKEN]
 - Body:
 ```
     "access_token" : "YOUR_ACCESS_TOKEN"
@@ -156,7 +177,6 @@
   - Content-Type:application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
   - appVersion: 5.14.0.655
-  - Cookie: acPasstoken=[YOUR_ACPASSTOKEN]
 - Body:
 ```
     "access_token" : "YOUR_ACCESS_TOKEN"
@@ -165,13 +185,59 @@
 #### Response
 
 - Body
+  - success
+  ```
+  有待补全
+  ```
 
-```
-有待补全
-```
+  - failure
+  ```
+  {
+    "result":122,
+    "msg":"今日已签到",
+    "error_msg":"今日已签到",
+    "host-name":"hb2-acfun-kcs045.aliyun"
+  }
+  ```
 
 ## 投蕉
 
 ```
 有待补全
 ```
+
+## 检查在线状态
+### 网页端
+#### Reuqest
+
+- Method: **GET**
+- URL: ```http://www.acfun.cn/online.aspx```
+- Headers：
+  - Cookie: [YOUR_COOKIE]
+
+#### Response
+
+- Body
+  - success
+  ```
+  {
+    "success":true,
+    "isdisabled":false,
+    "level":[YOUR_LEVEL],
+    "status":200,
+    "duration":[YOUR_DURATION]
+  }
+  ```
+
+  - failure
+  ```
+  {
+    "success":false,
+    "isdisabled":false,
+    "level":0,
+    "status":401,
+    "duration":0,
+    "result":"请先登陆",
+    "info":"请先登陆"
+  }
+  ```
