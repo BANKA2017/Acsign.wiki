@@ -7,13 +7,13 @@
 - Method: **POST**
 - URL: ```https://id.app.acfun.cn/rest/web/login/signin```
 - Headers：
-  - Content-Type:application/x-www-form-urlencoded
-- Body:
+  - Content-Type: application/x-www-form-urlencoded
+- Body: 
 ```
-    "username" : "YOUR_USERNAME",
-    "password" : "YOUR_PASSWORD",
-    "key" : null,
-    "captcha" : null
+    "username": "YOUR_USERNAME",
+    "password": "YOUR_PASSWORD",
+    "key": null,
+    "captcha": null
 ```
 
 #### Response
@@ -21,18 +21,18 @@
   - success
   ```
   {
-    "result" : 0,
-    "img" : "YOUR_AVATAR",
-    "userId" : 1,
-    "username" : "YOUR_USERNAME"
+    "result": 0,
+    "img": "YOUR_AVATAR",
+    "userId": 1,
+    "username": "YOUR_USERNAME"
   }
   ```
 
   - failure
   ```
   {
-    "result":100001005,
-    "error_msg":"帐号不存在或密码错误"
+    "result": 100001005,
+    "error_msg": "帐号不存在或密码错误"
   }
   ```
 
@@ -43,12 +43,12 @@
 - Method: **POST**
 - URL: ```http://account.app.acfun.cn/api/account/signin/normal```
 - Headers：  
-  - Content-Type:application/x-www-form-urlencoded
-- Body:
+  - Content-Type: application/x-www-form-urlencoded
+- Body: 
 ```
-    "username" : "YOUR_USERNAME",
-    "password" : "YOUR_PASSWORD",
-    "cid" : "ELSH6ruK0qva88DD"
+    "username": "YOUR_USERNAME",
+    "password": "YOUR_PASSWORD",
+    "cid": "ELSH6ruK0qva88DD"
 ```
 
 #### Response
@@ -56,45 +56,45 @@
   - success
   ```
     {
-      "name":"VDATA",
-      "url":"",
-      "errorid":0,
-     "errordesc":"",
-      "vdata":
+      "name": "VDATA",
+      "url": "",
+      "errorid": 0,
+     "errordesc": "",
+      "vdata": 
         {
-          "token":"[ACCESS_TOKEN]",
-          "expiration":1556779288,
-          "check_password":0,
-          "check_real":0,
-          "oauth":0,
-          "acPasstoken":"[ACPASSTOKEN]",
-          "acSecurity":"[ACSECURITY]",
-          "acPostHint":"[ACPOSTHINT]",
-          "passCheck":true,
-          "s2s-code":"[S2S-CODE]",
-          "info":
+          "token": "[ACCESS_TOKEN]",
+          "expiration": 1556779288,
+          "check_password": 0,
+          "check_real": 0,
+          "oauth": 0,
+          "acPasstoken": "[ACPASSTOKEN]",
+          "acSecurity": "[ACSECURITY]",
+          "acPostHint": "[ACPOSTHINT]",
+          "passCheck": true,
+          "s2s-code": "[S2S-CODE]",
+          "info": 
           {
-             "avatar":"http:\/\/cdn.aixifan.com\/dotnet\/artemis\/u\/cms\/www\/201806\/XXXX.jpg",
-             "username":"[YOUR_USERNAME]",
-             "userid":1,
-             "mobile":"",
-             "group-level":1,
-             "mobile-check":0
+             "avatar": "http: \/\/cdn.aixifan.com\/dotnet\/artemis\/u\/cms\/www\/201806\/XXXX.jpg",
+             "username": "[YOUR_USERNAME]",
+             "userid": 1,
+             "mobile": "",
+             "group-level": 1,
+             "mobile-check": 0
           }
         },
-      "version":"1.0"
+      "version": "1.0"
     }
   ```
 
   - failure
   ```
   {
-    "name":"VDATA",
-    "url":"",
-    "errorid":18165,
-    "errordesc":"帐号不存在或密码错误",
-     "vdata":[],
-     "version":"1.0"
+    "name": "VDATA",
+    "url": "",
+    "errorid": 18165,
+    "errordesc": "帐号不存在或密码错误",
+     "vdata": [],
+     "version": "1.0"
   }
   ```
 
@@ -112,9 +112,9 @@
 - Body
 ```
 {
-  "code":200,
-  "data":true,
-  "message":"OK"
+  "code": 200,
+  "data": true,
+  "message": "OK"
 }
 ```
 
@@ -124,11 +124,11 @@
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/hasSignedIn```
 - Headers： 
-  - Content-Type:application/x-www-form-urlencoded
+  - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
-- Body:
+- Body: 
 ```
-    "access_token" : "YOUR_ACCESS_TOKEN"
+    "access_token": "YOUR_ACCESS_TOKEN"
 ```
 
 #### Response
@@ -137,10 +137,10 @@
 
 ```
 {
-  "result":0,
-  "hasSignedIn":true,
-  "host-name":"hb2-acfun-kcs075.aliyun",
-  "continuousDays":0
+  "result": 0,
+  "hasSignedIn": true,
+  "host-name": "hb2-acfun-kcs075.aliyun",
+  "continuousDays": 0
 }
 ```
 
@@ -156,17 +156,55 @@
 #### Response
 
 - Body
-
-```
-有待补全
-```
+  - UNKNOWN
+  ```
+  {
+    "code": 200,
+    "data": true,
+    "message": "OK"
+  }
+  ```
 
 ### 网页端(新)
+#### Reuqest
 
-```
-有待补全
-```
+- Method: **POST**
+- URL: ```https://www.acfun.cn/nd/pst?locationPath=signin&certified=[STRING]&channel=0&data=```
+- Headers：
+  - Cookie: [YOUR_COOKIE]; stochastic=[STRING]
 
+#### Response
+
+- Body
+  - success
+  ```
+  {
+    "code": 200,
+    "data": 
+      {
+        "count": 3,
+        "msg": "签到已成功，领取3蕉"
+      },
+    "message": "OK"
+  }
+  ```
+  
+  - failure
+  ```
+  {
+    "code": 410004,
+    "message": "已签过到"
+  }
+  ```
+
+  ```
+  {
+    "code": -1,
+    "msg": "用户校验失败"
+  }
+  ```
+
+注：为`stochastic`所赋的值`STRING`可为空，只需保证cookie中`stochastic`与URL中`certified`值相等即可
 ### 客户端
 
 #### Reuqest
@@ -174,12 +212,12 @@
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/signIn```
 - Headers： 
-  - Content-Type:application/x-www-form-urlencoded
+  - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
   - appVersion: 5.14.0.655
-- Body:
+- Body: 
 ```
-    "access_token" : "YOUR_ACCESS_TOKEN"
+    "access_token": "YOUR_ACCESS_TOKEN"
 ```
 
 #### Response
@@ -187,24 +225,73 @@
 - Body
   - success
   ```
-  有待补全
+  {
+    "result": 0,
+    "msg": "签到成功，领取6蕉",
+    "bananaDelta": 6,
+    "host-name": "hb2-acfun-kcs026.aliyun",
+    "continuousDays": 1
+  }
   ```
 
   - failure
   ```
   {
-    "result":122,
-    "msg":"今日已签到",
-    "error_msg":"今日已签到",
-    "host-name":"hb2-acfun-kcs045.aliyun"
+    "result": 122,
+    "msg": "今日已签到",
+    "error_msg": "今日已签到",
+    "host-name": "hb2-acfun-kcs045.aliyun"
   }
   ```
 
 ## 投蕉
+### 网页端
+#### Reuqest
 
+- Method: **POST**
+- URL: ```https://www.acfun.cn/banana/throwBanana.aspx```
+- Headers： 
+  - Cookie: [YOUR_COOKIE]
+- Body: 
 ```
-有待补全
+    "contentId": [ACID]
+    "count": [THROW_BANANA_COUNT]
+    "userId": [USERID]
 ```
+
+#### Response
+
+- Body
+  - success
+  ```
+  {
+    "success": true,
+    "result": "操作成功",
+    "info": "操作成功",
+    "status": 200
+  }
+  ```
+
+  - failure
+  ```
+  {
+    "success": false,
+    "result": "该稿件已扔过香蕉",
+    "info": "该稿件已扔过香蕉",
+    "status": 400
+  }
+  ```
+
+  ```
+  {
+    "success": false,
+    "result": "赠予香蕉数量错误",
+    "info": "赠予香蕉数量错误",
+    "status": 400
+  }
+  ```
+
+注：`contentId`为被投稿的ac编号；`count`为投蕉数量，取值应在区间[1,5]，`userId`为用户UID
 
 ## 检查在线状态
 ### 网页端
@@ -221,23 +308,23 @@
   - success
   ```
   {
-    "success":true,
-    "isdisabled":false,
-    "level":[YOUR_LEVEL],
-    "status":200,
-    "duration":[YOUR_DURATION]
+    "success": true,
+    "isdisabled": false,
+    "level": [YOUR_LEVEL],
+    "status": 200,
+    "duration": [YOUR_DURATION]
   }
   ```
 
   - failure
   ```
   {
-    "success":false,
-    "isdisabled":false,
-    "level":0,
-    "status":401,
-    "duration":0,
-    "result":"请先登陆",
-    "info":"请先登陆"
+    "success": false,
+    "isdisabled": false,
+    "level": 0,
+    "status": 401,
+    "duration": 0,
+    "result": "请先登陆",
+    "info": "请先登陆"
   }
   ```
