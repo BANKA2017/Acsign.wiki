@@ -156,7 +156,27 @@
 #### Response
 
 - Body
-  - UNKNOWN
+  - success
+  ```
+  {
+    "code": 200,
+    "data": 
+      {
+        "count": 3,
+        "msg": "签到已成功，领取3蕉"
+      },
+    "message": "OK"
+  }
+  ```
+
+  - failure
+  ```
+  {
+    "code":410004,
+    "message":"已签过到"
+  }
+  ```
+  - GET
   ```
   {
     "code": 200,
