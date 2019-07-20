@@ -1,15 +1,20 @@
+# Api
+
 ## 登录相关
+
 登录相关的接口就两个，移动端和网页端
 
 ### 网页登录
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```https://id.app.acfun.cn/rest/web/login/signin```
 - Headers：
   - Content-Type: application/x-www-form-urlencoded
-- Body: 
-```
+- Body:
+
+```json
     "username": "YOUR_USERNAME",
     "password": "YOUR_PASSWORD",
     "key": null,
@@ -17,9 +22,11 @@
 ```
 
 #### Response
+
 - Body
   - success
-  ```
+
+  ```json
   {
     "result": 0,
     "img": "YOUR_AVATAR",
@@ -29,7 +36,8 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "result": 100001005,
     "error_msg": "帐号不存在或密码错误"
@@ -37,24 +45,29 @@
   ```
 
 注：只有短期内多次登录才需要输入验证码，所以`key`及`captcha`只需留空；`userid`为用户uid，此处`1`只为表明其类型为整型
+
 ### 客户端登录
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```http://account.app.acfun.cn/api/account/signin/normal```
 - Headers：  
   - Content-Type: application/x-www-form-urlencoded
-- Body: 
-```
+- Body:
+
+```json
     "username": "YOUR_USERNAME",
     "password": "YOUR_PASSWORD",
     "cid": "ELSH6ruK0qva88DD"
 ```
 
 #### Response
+
 - Body
   - success
-  ```
+
+  ```json
     {
       "name": "VDATA",
       "url": "",
@@ -87,7 +100,8 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "name": "VDATA",
     "url": "",
@@ -99,9 +113,12 @@
   ```
 
 注：`cid`的值固定不变，`userid`处`1`只为表明其类型为整型，`expiration`是token失效时刻
+
 ## 检查签到
+
 ### 网页端检查签到
-#### Reuqest
+
+#### Request
 
 - Method: **GET**
 - URL: ```http://www.acfun.cn/webapi/record/actions/signin?channel=0```
@@ -109,25 +126,34 @@
   - Cookie: [YOUR_COOKIE]
 
 #### Response
+
 - Body
-```
+
+```json
 {
   "code": 200,
-  "data": true,
+  "data":true,
   "message": "OK"
 }
 ```
 
 ### 客户端检查签到
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/hasSignedIn```
-- Headers： 
+- Headers：
   - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
-- Body: 
-```
+  - appVersion: 6.1.1.740
+  - Cookie:
+
+    - auth_key: [YOUR_UID];
+    - acPasstoken=[YOUR_ACPASSTOKEN];
+- Body:
+
+```json
     "access_token": "YOUR_ACCESS_TOKEN"
 ```
 
@@ -135,7 +161,7 @@
 
 - Body
 
-```
+```json
 {
   "result": 0,
   "hasSignedIn": true,
@@ -145,8 +171,10 @@
 ```
 
 ## 签到
+
 ### 网页端(旧)
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```http://www.acfun.cn/webapi/record/actions/signin?channel=0```
@@ -157,10 +185,11 @@
 
 - Body
   - success
-  ```
+
+  ```json
   {
     "code": 200,
-    "data": 
+    "data":
       {
         "count": 3,
         "msg": "签到已成功，领取3蕉"
@@ -170,23 +199,27 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "code":410004,
     "message":"已签过到"
   }
   ```
+
   - GET
-  ```
+
+  ```json
   {
     "code": 200,
-    "data": true,
+    "data":true,
     "message": "OK"
   }
   ```
 
 ### 网页端(新)
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```https://www.acfun.cn/nd/pst?locationPath=signin&certified=[STRING]&channel=0&data=```
@@ -197,10 +230,11 @@
 
 - Body
   - success
-  ```
+
+  ```json
   {
     "code": 200,
-    "data": 
+    "data":
       {
         "count": 3,
         "msg": "签到已成功，领取3蕉"
@@ -210,14 +244,15 @@
   ```
   
   - failure
-  ```
+
+  ```json
   {
     "code": 410004,
     "message": "已签过到"
   }
   ```
 
-  ```
+  ```json
   {
     "code": -1,
     "msg": "用户校验失败"
@@ -225,18 +260,24 @@
   ```
 
 注：为`stochastic`所赋的值`STRING`可为空，只需保证cookie中`stochastic`与URL中`certified`值相等即可
+
 ### 客户端
 
-#### Reuqest
+#### Request
 
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/signIn```
-- Headers： 
+- Headers：
   - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
-  - appVersion: 5.14.0.655
-- Body: 
-```
+  - appVersion: 6.1.1.740
+  - Cookie:
+
+    - auth_key: [YOUR_UID];
+    - acPasstoken=[YOUR_ACPASSTOKEN];
+- Body:
+
+```json
     "access_token": "YOUR_ACCESS_TOKEN"
 ```
 
@@ -244,7 +285,8 @@
 
 - Body
   - success
-  ```
+
+  ```json
   {
     "result": 0,
     "msg": "签到成功，领取6蕉",
@@ -255,7 +297,8 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "result": 122,
     "msg": "今日已签到",
@@ -265,15 +308,18 @@
   ```
 
 ## 投蕉
+
 ### 网页端
-#### Reuqest
+
+#### Request
 
 - Method: **POST**
 - URL: ```https://www.acfun.cn/banana/throwBanana.aspx```
-- Headers： 
+- Headers：
   - Cookie: [YOUR_COOKIE]
-- Body: 
-```
+- Body:
+
+```json
     "contentId": [ACID]
     "count": [THROW_BANANA_COUNT]
     "userId": [USERID]
@@ -283,7 +329,8 @@
 
 - Body
   - success
-  ```
+
+  ```json
   {
     "success": true,
     "result": "操作成功",
@@ -293,7 +340,8 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "success": false,
     "result": "该稿件已扔过香蕉",
@@ -302,7 +350,7 @@
   }
   ```
 
-  ```
+  ```json
   {
     "success": false,
     "result": "赠予香蕉数量错误",
@@ -314,8 +362,10 @@
 注：`contentId`为被投稿的ac编号；`count`为投蕉数量，取值应在区间[1,5]，`userId`为用户UID
 
 ## 检查在线状态
+
 ### 网页端
-#### Reuqest
+
+#### Request
 
 - Method: **GET**
 - URL: ```http://www.acfun.cn/online.aspx```
@@ -326,7 +376,8 @@
 
 - Body
   - success
-  ```
+
+  ```json
   {
     "success": true,
     "isdisabled": false,
@@ -337,7 +388,8 @@
   ```
 
   - failure
-  ```
+
+  ```json
   {
     "success": false,
     "isdisabled": false,
