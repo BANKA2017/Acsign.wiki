@@ -10,7 +10,7 @@
 
 - Method: **POST**
 - URL: ```https://id.app.acfun.cn/rest/web/login/signin```
-- Headers：
+- Headers:
   - Content-Type: application/x-www-form-urlencoded
 - Body:
 
@@ -52,7 +52,7 @@
 
 - Method: **POST**
 - URL: ```http://account.app.acfun.cn/api/account/signin/normal```
-- Headers：  
+- Headers:
   - Content-Type: application/x-www-form-urlencoded
 - Body:
 
@@ -122,7 +122,7 @@
 
 - Method: **GET**
 - URL: ```http://www.acfun.cn/webapi/record/actions/signin?channel=0```
-- Headers：
+- Headers:
   - Cookie: [YOUR_COOKIE]
 
 #### Response
@@ -143,7 +143,7 @@
 
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/hasSignedIn```
-- Headers：
+- Headers:
   - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
   - appVersion: 6.1.1.740
@@ -178,7 +178,7 @@
 
 - Method: **POST**
 - URL: ```http://www.acfun.cn/webapi/record/actions/signin?channel=0```
-- Headers：
+- Headers:
   - Cookie: [YOUR_COOKIE]
 
 #### Response
@@ -223,7 +223,7 @@
 
 - Method: **POST**
 - URL: ```https://www.acfun.cn/nd/pst?locationPath=signin&certified=[STRING]&channel=0&data=```
-- Headers：
+- Headers:
   - Cookie: [YOUR_COOKIE]; stochastic=[STRING]
 
 #### Response
@@ -267,7 +267,7 @@
 
 - Method: **POST**
 - URL: ```http://api.new-app.acfun.cn/rest/app/user/signIn```
-- Headers：
+- Headers:
   - Content-Type: application/x-www-form-urlencoded
   - acPlatform: ANDROID_PHONE
   - appVersion: 6.1.1.740
@@ -315,7 +315,7 @@
 
 - Method: **POST**
 - URL: ```https://www.acfun.cn/banana/throwBanana.aspx```
-- Headers：
+- Headers:
   - Cookie: [YOUR_COOKIE]
 - Body:
 
@@ -369,7 +369,7 @@
 
 - Method: **GET**
 - URL: ```http://www.acfun.cn/online.aspx```
-- Headers：
+- Headers:
   - Cookie: [YOUR_COOKIE]
 
 #### Response
@@ -400,3 +400,31 @@
     "info": "请先登陆"
   }
   ```
+
+## 获取登录验证码
+
+### 网页端/客户端
+
+#### Request
+
+- Method: **GET**
+- URL:
+  - ```https://id.app.acfun.cn/rest/web/login/captcha```
+  - ```https://id.app.acfun.cn/rest/app/login/captcha```
+
+#### Response
+
+- Body
+  - success
+
+  ```json
+  {
+    "result":0,
+    "image":"data:image/png;base64,...",
+    "key":"[KEY]"
+  }
+  ```
+
+  注：`key`值与[网页登录](#网页登录)关联，客户端与网页返回的结果结构一致
+  - failure
+  \(待补全\)
