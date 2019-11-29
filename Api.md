@@ -53,7 +53,7 @@
 
 注：只有短期内多次登录才需要输入验证码，所以`key`及`captcha`只需留空，`key`与[获取登录验证码](#获取登录验证码)有关，`captcha`即图片验证码在视觉上所展示的由26个英文字母及10个阿拉伯数字组成的4位字符串；`userid`为用户uid
 
-### 客户端登录
+### 客户端登录（旧）
 
 #### Request
 
@@ -121,6 +121,55 @@
 
 注：`cid`的值固定不变，`userid`处`1`只为表明其类型为整型，`expiration`是token失效时刻
 
+### 客户端登录（新）
+
+#### Request
+
+- Method: **POST**
+- URL: ```https://id.app.acfun.cn/rest/app/login/signin```
+- Headers:
+  - deviceType: 1
+- Body:
+
+```json
+    "username": "YOUR_USERNAME",
+    "password": "YOUR_PASSWORD"
+```
+
+#### Response
+
+- Body
+  - success
+
+  ```json
+    {
+      "mobile-check": 0,
+      "group-level": 1,
+      "acPassToken": "[ACPASSTOKEN]",
+      "mobile": null,
+      "avatar": "https://imgs.aixifan.com/xxx",
+      "auth_key": "[USERID]",
+      "userid": "[USERID]",
+      "first_login": false,
+      "token": "[ACCESS_TOKEN]",
+      "check_real": 0,
+      "result": 0,
+      "acSecurity": "ACSECURITY",
+      "check_password": 0,
+      "passCheck": true,
+      "username": "[YOUR_USERNAME]"
+    }
+  ```
+
+  - failure
+
+  ```json
+  {
+    "result": 100001005,
+    "error_msg": "帐号不存在或密码错误"
+  }
+  ```
+
 ## 检查签到
 
 ### 网页端检查签到
@@ -144,7 +193,7 @@
 }
 ```
 
-### 客户端检查签到
+### 客户端检查签到（旧）
 
 #### Request
 
@@ -176,6 +225,39 @@
   "continuousDays": 0
 }
 ```
+
+### 客户端检查签到（新）
+
+#### Request
+
+- Method: **POST**
+- URL: ```https://api-new.acfunchina.com/rest/app/user/hasSignedIn```
+- Headers:
+  - Cookie:
+
+    - auth_key: [YOUR_UID];
+    - acPasstoken=[YOUR_ACPASSTOKEN];
+- Body:
+
+```json
+    "access_token": "YOUR_ACCESS_TOKEN"
+```
+
+#### Response
+
+- Body
+
+```json
+{
+  "result": 0,
+  "hasSignedIn": true,
+  "cumulativeDays": 284,
+  "host-name": "hb2-acfun-kcs169.aliyun",
+  "continuousDays": 1
+}
+```
+
+注：`cumulativeDays`为合计时长，`continuousDays`为连签时长
 
 ## 签到
 
@@ -268,7 +350,7 @@
 
 注：为`stochastic`所赋的值`STRING`可为空，只需保证cookie中`stochastic`与URL中`certified`值相等即可
 
-### 客户端
+### 客户端（旧）
 
 #### Request
 
@@ -314,6 +396,70 @@
   }
   ```
 
+### 客户端（新）
+
+#### Request
+
+- Method: **POST**
+- URL: ```https://api-new.acfunchina.com/rest/app/user/signIn```
+- Headers:
+  - acPlatform: ANDROID_PHONE
+  - Cookie:
+
+    - auth_key: [YOUR_UID];
+    - acPasstoken=[YOUR_ACPASSTOKEN];
+- Body:
+
+```json
+    "access_token": "YOUR_ACCESS_TOKEN"
+```
+
+#### Response
+
+- Body
+  - success
+
+  ```json
+  {
+    "result": 0,
+    "msg": "签到成功，领取6蕉",
+    "bananaDelta": 6,
+    "host-name": "hb2-acfun-kcs023.aliyun",
+    "almanac":
+      {
+        "todayRecoGuideMsg": "你们城里人真会看片",
+        "todayRecoResourceId": "5024920",
+        "todayRecoResourceType": 1,
+        "guideMsg": "分享一下还有惊喜哦~",
+        "fortune": "小吉",
+        "suits":
+          [
+            "打桌游",
+            "在胡同里狂奔",
+            "结识新朋友"
+          ],
+        "avoids":
+          [
+            "符咒贴在脑门",
+            "消消乐",
+            "九点去买海鲜"
+          ]
+      },
+      "continuousDays": 1
+    }
+  ```
+
+  - failure
+
+  ```json
+  {
+    "result": 122,
+    "msg": "今日已签到",
+    "error_msg": "今日已签到",
+    "host-name": "hb2-acfun-kcs045.aliyun"
+  }
+  ```
+
 ## 投蕉
 
 ### 网页端
@@ -327,9 +473,9 @@
 - Body:
 
 ```json
-    "contentId": [ACID]
-    "count": [THROW_BANANA_COUNT]
-    "userId": [USERID]
+    "contentId": "[ACID]"
+    "count": "[THROW_BANANA_COUNT]"
+    "userId": "[USERID]"
 ```
 
 #### Response
@@ -388,9 +534,9 @@
   {
     "success": true,
     "isdisabled": false,
-    "level": [YOUR_LEVEL],
+    "level": "[YOUR_LEVEL]",
     "status": 200,
-    "duration": [YOUR_DURATION]
+    "duration": "[YOUR_DURATION]"
   }
   ```
 
