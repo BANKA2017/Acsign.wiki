@@ -206,7 +206,7 @@
   - Cookie:
 
     - auth_key: [YOUR_UID];
-    - acPasstoken=[YOUR_ACPASSTOKEN];
+    - acPasstoken: [YOUR_ACPASSTOKEN];
 - Body:
 
 ```json
@@ -236,7 +236,7 @@
   - Cookie:
 
     - auth_key: [YOUR_UID];
-    - acPasstoken=[YOUR_ACPASSTOKEN];
+    - acPasstoken: [YOUR_ACPASSTOKEN];
 - Body:
 
 ```json
@@ -313,7 +313,10 @@
 - Method: **POST**
 - URL: ```https://www.acfun.cn/nd/pst?locationPath=signin&certified=[STRING]&channel=0&data=```
 - Headers:
-  - Cookie: [YOUR_COOKIE]; stochastic=[STRING]
+  - Cookie:
+
+    - [YOUR_COOKIE];
+    - stochastic: [STRING]
 
 #### Response
 
@@ -363,7 +366,7 @@
   - Cookie:
 
     - auth_key: [YOUR_UID];
-    - acPasstoken=[YOUR_ACPASSTOKEN];
+    - acPasstoken: [YOUR_ACPASSTOKEN];
 - Body:
 
 ```json
@@ -407,7 +410,7 @@
   - Cookie:
 
     - auth_key: [YOUR_UID];
-    - acPasstoken=[YOUR_ACPASSTOKEN];
+    - acPasstoken: [YOUR_ACPASSTOKEN];
 - Body:
 
 ```json
